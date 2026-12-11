@@ -1,0 +1,13 @@
+facility,shots,detection,focusing_bias,mode,sigma_lnr,M_BI_MeV,g_pseudo_1eV_GeVinv,g_over_m_heavy_eVm2
+"NSF OPAL (design, 2x25 PW)",3000,omega-integrated,focusing bias modelled (5% waist residual),with floors,0.005967106093870066,18.956547847909935,9.568303908749912e-06,2.3907823394138666e-15
+"NSF OPAL (design, 2x25 PW)",3000,omega-integrated,focusing bias modelled (5% waist residual),stat only,0.0017569732882152943,25.83291644217083,5.202193755448123e-06,1.294740154379243e-15
+"NSF OPAL (design, 2x25 PW)",3000,omega-integrated,focusing bias unmodelled,with floors,0.006857255656273965,18.29395228584072,1.0253314006948324e-05,2.5648242852788735e-15
+"NSF OPAL (design, 2x25 PW)",3000,spectrally resolved,focusing bias modelled (5% waist residual),with floors,0.005900849011541402,19.010693076874908,9.514666156446515e-06,2.377380153179423e-15
+"NSF OPAL (design, 2x25 PW)",3000,spectrally resolved,focusing bias modelled (5% waist residual),stat only,0.0015167791721308452,26.805775516950813,4.832858742948229e-06,1.2028187662915786e-15
+"NSF OPAL (design, 2x25 PW)",3000,spectrally resolved,focusing bias unmodelled,with floors,0.006799677864208654,18.33352786275724,1.0207305960925685e-05,2.5533155619844217e-15
+ELI-NP HPLS (2x10 PW),1000,omega-integrated,focusing bias modelled (5% waist residual),with floors,0.006608003842688962,18.468307156854507,1.0064857192603772e-05,2.5162676600437477e-15
+ELI-NP HPLS (2x10 PW),1000,omega-integrated,focusing bias modelled (5% waist residual),stat only,0.0033386097083955295,21.97105116217161,7.163125151556287e-06,1.7857927467655674e-15
+ELI-NP HPLS (2x10 PW),1000,omega-integrated,focusing bias unmodelled,with floors,0.0074216787039720405,17.926432848999514,1.0664834039137182e-05,2.667764327076234e-15
+ELI-NP HPLS (2x10 PW),1000,spectrally resolved,focusing bias modelled (5% waist residual),with floors,0.00638958044305131,18.627892646950116,9.896540321259346e-06,2.474187549824702e-15
+ELI-NP HPLS (2x10 PW),1000,spectrally resolved,focusing bias modelled (5% waist residual),stat only,0.002882245346639415,22.802867851654977,6.658313778895323e-06,1.6590085827274357e-15
+ELI-NP HPLS (2x10 PW),1000,spectrally resolved,focusing bias unmodelled,with floors,0.007227886152826688,18.04862566515463,1.0521913485336352e-05,2.6334933532258293e-15

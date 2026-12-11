@@ -1,0 +1,21 @@
+item,quantity,this_code,reference,reference_source,status,note
+1,OPAL Table I total photons/shot (within 30 deg),2153,2097,OPAL arXiv:2503.21856 Table I,agree (+2.7%),exact vector beams; transverse-only fields give 2212 (+5.5%)
+1,OPAL Table I mean energy +- rms (eV),1.380 +- 0.064,1.383 +- 0.064,OPAL Table I,agree,
+1,OPAL Table I angle containing 50% / 90% (deg),11.2 / 21.2,9.8 / 19.4,OPAL Table I,approx (2.5 deg grid),coarse tan grid
+1,OPAL Table I total photons/shot,2153,1992,sensitivity track,this code +8%,sensitivity track itself is -5% vs OPAL
+1,peak intensity L3 from 266 J (E0^2 convention) W/cm2,1.212e24,1.21e24,OPAL Table I,agree,OPAL tabulates instantaneous peak c*eps0*E0^2
+1,peak intensity L3 cycle-averaged E0^2/2 W/cm2,6.06e23,-,-,-,used consistently with energy in both codes
+1,peak intensity L1 from 119.7 J (E0^2 convention) W/cm2,5.45e23,4.85e23,OPAL Table I,0.89x,consistent with OPAL's 0.9 masking factor on beams 1 and 2
+1,dark-line 1c N_o with |k|-based spectral weight (15x15 grid),2.782,2.229,sensitivity track,+25%,this code default
+1,dark-line 1c N_o with k_par-based spectral weight (sensitivity-track convention),2.078,2.229,sensitivity track,-7%,the convention change alone reduces the yield by 25%
+2,OPAL 1c sigma(ln r)*sqrt(N) omega-integrated (bias modelled),0.0449,0.045,sensitivity track,agree,o-analyzer; 25x25 tan grid (2.5 deg) within 30 deg; N_o=2.62/shot
+2,OPAL 1c sigma(ln r)*sqrt(N) spectrally resolved (bias modelled),0.0432,-,-,-,11 omega bins
+2,OPAL 1c with waist nuisance (5% prior) int / res,0.0449 / 0.0432,-,-,-,waist constrained to 4.9% (prior-dominated)
+2,OPAL 1c with free waist int / res,0.0449 / 0.0433,-,-,-,data alone constrain waist scale to 31% / 30%
+2,OPAL 3c sigma(ln r)*sqrt(N) omega-integrated (bias modelled),0.0482,0.055,sensitivity track,this code 12% better,N_o=2.24/shot
+2,OPAL 3c sigma(ln r)*sqrt(N) spectrally resolved,0.0437,-,-,-,
+2,OPAL 3c with waist nuisance (5% prior) int / res,0.0482 / 0.0438,-,-,-,
+2,OPAL 3c with free waist int / res,0.0495 / 0.0457,-,-,-,waist constrained to 24% / 23%
+2,OPAL 1c sigma(ln r) per shot (OPAL energies; ideal detection; B=0) int / res,0.0277 / 0.0267,-,-,-,no detection efficiency or background
+2,OPAL 3c sigma(ln r) per shot int / res,0.0322 / 0.0292,-,-,-,
+3,OPAL 1c focused d(zero)/d ln r (deg),102.14,102.2 (previous report),this track,corrected,(1.36252+0.68039)/ln(1.01/0.99); previous 102.2 was hand-transcribed

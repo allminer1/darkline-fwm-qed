@@ -1,0 +1,123 @@
+
+====================================================================================================
+0. Lagrangian normalization, Born-Infeld and spin-0 heavy limits
+====================================================================================================
+[PASS] 0.1 F_mn F^mn = -2(E^2-B^2), F_mn F~^mn = -4 E.B
+[PASS] 0.2 Born-Infeld quartic coefficients c1 = c2 = 1/(32 b^2) (r=1); kinetic term -FF/4
+[PASS] 0.3 QED: c^RT = 16 c reproduces RT Table 1 spinor QED (8/45, 14/45) alpha^2/m^4; r = 4/7
+[PASS] 0.4 heavy pseudoscalar (scalar) exchange: dc2 (dc1) = g^2/(32 m^2)
+
+====================================================================================================
+1. Plain 2->2 amplitudes; validation against Rebhan & Turk 2017 Eqs.(9)-(19) and the textbook cross section
+====================================================================================================
+   A[ii->ii] = 64*c1*omega**4*(cos(theta)**2 + 3)
+   A[ii->oo] = -64*omega**4*(2*c1 - c2*cos(theta)**2 - c2)
+   A[io->io] = -32*omega**4*(c1*cos(theta)**2 - 2*c1*cos(theta) + c1 - c2*cos(theta)**2 - 2*c2*cos(theta) - 5*c2)
+   A[io->oi] = -32*omega**4*(c1*cos(theta)**2 + 2*c1*cos(theta) + c1 - c2*cos(theta)**2 + 2*c2*cos(theta) - 5*c2)
+   A[oi->io] = -32*omega**4*(c1*cos(theta)**2 + 2*c1*cos(theta) + c1 - c2*cos(theta)**2 + 2*c2*cos(theta) - 5*c2)
+   A[oi->oi] = -32*omega**4*(c1*cos(theta)**2 - 2*c1*cos(theta) + c1 - c2*cos(theta)**2 - 2*c2*cos(theta) - 5*c2)
+   A[oo->ii] = -64*omega**4*(2*c1 - c2*cos(theta)**2 - c2)
+   A[oo->oo] = 64*c1*omega**4*(cos(theta)**2 + 3)
+   identically zero: ['iiio', 'iioi', 'ioii', 'iooo', 'oiii', 'oioo', 'ooio', 'oooi']
+[PASS] 1.1 RT Eqs.(14),(16)-(18) reproduced for all even-o linear configurations (with c_RT = 16 c)  -- signs vs RT basis: {'iiii': '+', 'oooo': '+', 'iioo': '+', 'ooii': '+', 'ioio': '+', 'oioi': '+', 'iooi': '+', 'oiio': '+'}
+[PASS] 1.2 RT Eq.(15) with c3=0: all odd-o amplitudes vanish (parity)
+[PASS] 1.3 sign agreement with RT in the RT polarization basis (e_o common normal, e_i = e_o x khat)  -- exact equality incl. sign
+[PASS] 1.4 RT Eq.(19) Born-Infeld amplitudes -2 w^4 sin^2/b^2, 8 w^4 cos^2(th/2)/b^2, 8 w^4 sin^2(th/2)/b^2
+[PASS] 1.5 helicity amplitudes |A(++->++)|=8(c1+c2)s^2, |A(++->--)|=8|c1-c2|(s^2+t^2+u^2), |A(+-->+-)|=8(c1+c2)u^2, |A(+-->-+)|=8(c1+c2)t^2, A(++->+-)=0 [= 16 x RT (9)-(13)]
+[PASS] 1.6 dsigma/dOmega = 139 alpha^4 w^6 (3+cos^2)^2/(32400 pi^2 m^8)
+[PASS] 1.7 sigma_tot = 973 alpha^4 w^6/(10125 pi m^8) (identical photons: 1/2)
+   channel-resolved linear amplitudes (pairings s=(12)(34), t=(13)(24), u=(14)(23)) in Mandelstam form:
+     iiii:  s: 8*c1*s**2 | t: 8*c1*t**2 | u: 8*c1*(s + t)**2
+     iioo:  s: -8*c1*s**2 | t: 8*c2*t**2 | u: 8*c2*(s + t)**2
+     ioio:  s: 8*c2*s**2 | t: -8*c1*t**2 | u: 8*c2*(s + t)**2
+     iooi:  s: 8*c2*s**2 | t: 8*c2*t**2 | u: -8*c1*(s + t)**2
+[PASS] 1.8 channel structure: A_iiii = 8c1(s^2+t^2+u^2) [c1 in all channels]; A_iioo = -8c1 s^2 + 8c2 t^2 + 8c2 u^2 [c1 only in s, c2 only in t,u]
+
+====================================================================================================
+1b. General (non-CM) coplanar kinematics: invariant forms hold for arbitrary frequencies and angles
+====================================================================================================
+[PASS] 1.9 Lorentz invariance: explicit-vector amplitudes = RT invariant forms for 20 random coplanar lab kinematics (unequal frequencies)  -- 120 amplitude evaluations, max rel. dev 1.9e-14
+[PASS] 1.10 numpy vertex == sympy vertex
+
+====================================================================================================
+2. Two-beam quasi-elastic channel: closed form at arbitrary collision angle, flip/non-flip, signal polarization, ALP
+====================================================================================================
+[PASS] 2.1 forward (LCFA) two-beam amplitude A = 16 s^2 [c1 (e1.u)(e.u) + c2 (e1.v)(e.v)], s = 2w1w2(1-cos gamma), any collision angle gamma  -- overall sign +1; u = transverse pump-E axis (-cos a, sin a, 0), v = z x u
+[PASS] 2.2 u axis = T[e2(1-n1.n2) + n2(n1.e2)]/(1-cos gamma) (projection of the pump crossed field)
+[PASS] 2.3 non-flip = 8 s^2[(c1+c2) + (c1-c2) cos 2Delta], flip = 8 s^2 (c2-c1) sin 2Delta (flip = 0 for Born-Infeld at any Delta)
+[PASS] 2.4 signal polarization: analyzer extinction at psi + 90 deg with tan(psi) = tan(Delta)/r, r=c1/c2 (calibration-free)
+[PASS] 2.5 pseudoscalar (scalar) in the two-beam forward channel: c2 (c1) -> c + g^2 m^2/(32 (m^4 - s^2)); massless limit cancels (s+u channels)
+
+====================================================================================================
+2k. Validation against Karbstein, Particles 3, 39 (2020) [arXiv:1912.11698] Eqs.(33),(39),(47)
+====================================================================================================
+[PASS] 2.6 Karbstein Eq.(33): P = dL/dE, M = -dL/dB [his Eq.(32)] with QED c1, c2 reproduce the quoted P and M exactly (absolute normalization)
+[PASS] 2.7 Karbstein Eq.(39): head-on counter-propagating beams, P and M reproduced
+[PASS] 2.8 Karbstein Eq.(47): + signal amplitude ~ 11 cos(beta') - 3 cos(beta' + 2 Delta phi) [flip (beta'=pi/2): 3 sin 2 Delta phi]  -- proportionality constant = 8*alpha**2/(45*m_e**4)
+[PASS] 2.9 discriminating control: the wrong-sign projection eps.P + (khat x eps).M does NOT give the Eq.(47) structure
+[PASS] 2.10 vertex forward amplitude c1 cosD cos(D+b') + c2 sinD sin(D+b') = (1/2)[(c1+c2) cos b' + (c1-c2) cos(b'+2D)] -> (11, -3) for (4, 7)
+
+====================================================================================================
+3. Two-beam beyond LCFA: drift of the signal polarization angle with the pump-pair opening angle
+====================================================================================================
+[PASS] 3.1 off-axis code -> LCFA signal-polarization rotation for vth -> 0  -- chi = 15.2551 deg, LCFA 15.2551 deg
+   rho=w2/w1=1  pump-pair opening  2 deg  (signal deflection 2 deg):  max |delta chi| over azimuth = 0.0164 deg
+   rho=w2/w1=1  pump-pair opening  5 deg  (signal deflection 5 deg):  max |delta chi| over azimuth = 0.103 deg
+   rho=w2/w1=1  pump-pair opening 10 deg  (signal deflection 10 deg):  max |delta chi| over azimuth = 0.411 deg
+   rho=w2/w1=1  pump-pair opening 20 deg  (signal deflection 20 deg):  max |delta chi| over azimuth = 1.66 deg
+   rho=w2/w1=1  pump-pair opening 30 deg  (signal deflection 30 deg):  max |delta chi| over azimuth = 3.8 deg
+   rho=w2/w1=0.001  pump-pair opening  2 deg  (signal deflection 0.002 deg):  max |delta chi| over azimuth = 0.000608 deg
+   rho=w2/w1=0.001  pump-pair opening  5 deg  (signal deflection 0.005 deg):  max |delta chi| over azimuth = 0.0038 deg
+   rho=w2/w1=0.001  pump-pair opening 10 deg  (signal deflection 0.00999 deg):  max |delta chi| over azimuth = 0.0153 deg
+   rho=w2/w1=0.001  pump-pair opening 20 deg  (signal deflection 0.0199 deg):  max |delta chi| over azimuth = 0.063 deg
+   rho=w2/w1=0.001  pump-pair opening 30 deg  (signal deflection 0.0297 deg):  max |delta chi| over azimuth = 0.148 deg
+
+====================================================================================================
+4. Three-beam four-wave mixing: zero positions, sensitivities, spin-0 exchange
+====================================================================================================
+[PASS] 4.1 ii->oo zero: t^2 + u^2 = r s^2  <=>  sin^2(theta0/2) = [1 -+ sqrt(2r-1)]/2  <=>  cos^2(theta0) = 2r - 1
+   QED zero theta0 = 67.7923 deg and 112.2077 deg (CM); d theta0/dr = -2.8577 rad = -163.74 deg; d theta0/d ln r = -1.6330 rad = -93.56 deg
+[PASS] 4.2 d theta0/dr = -1/sqrt((2r-1)(2-2r)) = -2/sin(2 theta0); QED value -7/sqrt(6)
+[PASS] 4.3 BI (r=1): zero pushed to theta0 = 0, pi (A_iioo = -2 w^4 sin^2/b^2): no interior zero; r<1/2: no zero
+   io->io zero (sin^2(theta/2) in [0,1]): {'4/7': [], '1': [], '7': [0.4342585459106649]}
+[PASS] 4.4 io->io (and io->oi) zero exists only for r >= 1: none for QED, endpoint for BI, interior for scalar QED (r=7, RT Table 1)
+[PASS] 4.4b scalar-QED io->io zero cross-checked on the explicit CM amplitude: cos(theta0) = 1 - 2 x0
+[PASS] 4.5 ALP (pseudoscalar) in ii->oo: A = 8[-c1 s^2 + c2(t) t^2 + c2(u) u^2], c2(Q^2) = c2 + g^2/(32(m^2-Q^2))
+[PASS] 4.6 scalar in ii->oo: only s channel, c1(s) = c1 + g^2/(32(m^2-s)) (resonant at m = 2w in CM)
+[PASS] 4.7 pseudoscalar in io->io: s and u channels [A = 8(c2(s)s^2 - c1 t^2 + c2(u)u^2)] -> s-channel resonance creates a zero absent in QED
+[PASS] 4.8 polarization-family code reproduces sympy A_iioo
+
+====================================================================================================
+5. Zero loci: off-plane (focused third beam), azimuthal zeros on phase-matching rings, ALP mass dependence
+====================================================================================================
+[PASS] 5.1 3D plane-wave FWM code: in-plane zero = closed form acos(1/sqrt7)  -- 67.79234570 deg
+                    QED: zero found for 25/25 azimuths; theta0(phi=0) = 67.792 deg; theta0(phi=-20deg) = 60.366 deg
+                     BI: zero found for 0/25 azimuths; theta0(phi=0) = nan deg; theta0(phi=-20deg) = nan deg
+     heavy ALP dc2=+10%: zero found for 25/25 azimuths; theta0(phi=0) = 78.616 deg; theta0(phi=-20deg) = 66.316 deg
+[PASS] 5.2 Born-Infeld: no interior zero of the y-analyzed FWM signal anywhere on the +-30 deg off-plane patch
+[PASS] 5.3 non-degenerate head-on ring (w1=2, w2=1, w3=1.2): phase matching cos(theta3) = -1/3 gives on-shell signal (k4^2=0)  -- theta3 = 109.471 deg, signal w4 = 1.8, signal polar angle 38.942 deg
+   ring zeros [beam3 y / analyzer y] (phi in (0,180)): QED phi0 = [41.436, 65.798, 114.202, 138.564] deg; BI = [] deg; d phi0/d ln r (QED) = [-202.98, 152.98, -152.98, 202.98] deg
+   ring zeros [beam3 x / analyzer y] (phi in (0,180)): QED phi0 = [22.373, 90.0, 157.627] deg; BI = [90.0] deg; d phi0/d ln r (QED) = [-123.6, 0.0, 123.6] deg
+   ring zeros [beam3 (x+y) / analyzer y] (phi in (0,180)): QED phi0 = [95.93, 146.669] deg; BI = [53.557, 81.443] deg; d phi0/d ln r (QED) = [-42.4, 119.73] deg
+   ring zeros [beam3 y / analyzer x] (phi in (0,180)): QED phi0 = [90.0] deg; BI = [90.0] deg; d phi0/d ln r (QED) = [0.0] deg
+[PASS] 5.4 heavy-ALP limit: theta0 -> acos(sqrt(2 r_eff - 1)), r_eff = c1/(c2 + g^2/(32 m^2))
+   pseudoscalar, G = g^2/(32 c2 w^2) = 0.05: theta0(m=0.01w) = 69.922, theta0(m=w) = 69.214, theta0(m=100w) = 67.7928 deg (QED 67.7923)
+
+====================================================================================================
+6. Ranking: calibration-free information on ln(c1/c2) per detected signal photon
+====================================================================================================
+                            FWM ii->oo dark line, beam-3 cone +-5 deg:  I/N = 4175.5855  ->  sigma(ln r)*sqrt(N) = 0.015
+                           FWM ii->oo dark line, beam-3 cone +-10 deg:  I/N = 1039.8004  ->  sigma(ln r)*sqrt(N) = 0.031
+                           FWM ii->oo dark line, beam-3 cone +-20 deg:  I/N = 255.9648  ->  sigma(ln r)*sqrt(N) = 0.063
+                    FWM polarimetry (beam 3 at 45 deg), cone +-10 deg:  I/N = 1.6356  ->  sigma(ln r)*sqrt(N) = 0.782
+   two-beam signal polarimetry (flip+non-flip), optimum Delta=29.5 deg:  I/N = 0.9999  ->  sigma(ln r)*sqrt(N) = 1.000
+                  two-beam signal polarimetry, Delta=atan(r)=29.7 deg:  I/N = 1.0000  ->  sigma(ln r)*sqrt(N) = 1.000
+   reference: absolute flip yield, d lnN/d ln r = -2.6667 -> sigma(ln r) = (dK/K)/2.667  (30% calibration -> 0.113)
+   FWM dark line +- 5 deg: sigma(ln r)*sqrt(N_signal) for background floor f = 0, 1e-4, 1e-3, 1e-2 of peak: 0.015, 0.016, 0.016, 0.017;  total info per unit K per rad (f=0) = 3.734e+03
+   FWM dark line +-10 deg: sigma(ln r)*sqrt(N_signal) for background floor f = 0, 1e-4, 1e-3, 1e-2 of peak: 0.031, 0.031, 0.032, 0.034;  total info per unit K per rad (f=0) = 7.409e+03
+   FWM dark line +-20 deg: sigma(ln r)*sqrt(N_signal) for background floor f = 0, 1e-4, 1e-3, 1e-2 of peak: 0.063, 0.063, 0.065, 0.070;  total info per unit K per rad (f=0) = 1.436e+04
+[PASS] 6.1 dark line: per-photon information falls and total information rises with cone half-width; background floor degrades information monotonically
+   |d ln r| < 0.1: heavy pseudoscalar g/m_a < 6.971e-15 eV^-2 (= 6.97e-05 GeV^-1 at m_a = 10 eV); Born-Infeld sqrt(b) > 1.115e+07 eV
+   |d ln r| < 0.01: heavy pseudoscalar g/m_a < 2.204e-15 eV^-2 (= 2.20e-05 GeV^-1 at m_a = 10 eV); Born-Infeld sqrt(b) > 1.982e+07 eV
+
+SUMMARY: 39/39 checks passed

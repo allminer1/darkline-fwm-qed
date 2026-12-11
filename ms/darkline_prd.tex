@@ -1,0 +1,255 @@
+\documentclass[prd,twocolumn,reprint,superscriptaddress,nofootinbib,amsmath,amssymb]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{dcolumn}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\rQ}{r_{\rm QED}}
+\newcommand{\lnr}{\ln r}
+\newcommand{\A}{\mathcal{A}}
+
+\begin{document}
+
+\title{Dark line in stimulated four-wave mixing as a normalization-free probe of the Heisenberg--Euler coefficient ratio}
+
+\author{D. V. Volkov}
+\affiliation{Independent Researcher, Almaty, Kazakhstan}
+\author{I. V. Isgandarov}
+\affiliation{Asfendiyarov KazNMU, Almaty, Kazakhstan}
+
+\date{\today}
+
+\begin{abstract}
+The two low-energy constants $c_1$ and $c_2$ of the Heisenberg--Euler Lagrangian fix all low-energy photon--photon scattering; QED predicts $r=c_1/c_2=4/7$. We show that $r$ can be read from a position rather than from a rate. In stimulated three-beam four-wave mixing, the amplitude for two photons polarized in the scattering plane to produce two photons polarized normal to it vanishes where $t^2+u^2=r\,s^2$, i.e., at $\cos^2\theta_{\rm CM}=2r-1$ ($67.79^\circ$ in QED); Born--Infeld electrodynamics ($r=1$) has no interior zero. The zero appears as a dark line across the polarization-resolved signal. Its location does not depend on pulse energy, beam overlap or intensity calibration, and it moves by about $0.94^\circ$ per percent change of $r$. We place it in the non-planar phase-matching geometry of the NSF OPAL design, where the signal leaves all beam cones (one colour) or appears at $3\omega$ (three colours). With exact vector angular-spectrum beams, benchmarked against published two- and three-beam results to within $3\%$, the zero stays exact at each signal frequency for synchronized pulses. Tight focusing shifts it deterministically ($0.35^\circ$ at $f/2$, missed by transverse-field beam models), and the bandwidth tilts it so that a spectrally integrating detector sees it filled to about $1\%$ of the peak. With the normalization profiled, the dark line gives $\sigma(\ln r)\sqrt{N}=0.043$--$0.048$ per detected photon, against $0.295$ for the polarization-ratio method; per shot it matches the idealized ratio scenario. With gated backgrounds, $1\%$ precision on $r$ needs about 100--175 shots at 10-PW-class facilities. Born--Infeld and axion bounds from this measurement are not competitive with existing limits.
+\end{abstract}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+
+At photon energies far below the electron mass $m$, the quantum vacuum responds to electromagnetic fields through the Heisenberg--Euler effective Lagrangian~\cite{Heisenberg1936,Karplus1951}. To quartic order in the fields it contains two low-energy constants (LECs),
+\begin{equation}
+\mathcal{L}=-\tfrac14F_{\mu\nu}F^{\mu\nu}+c_1\,(F_{\mu\nu}F^{\mu\nu})^2+c_2\,(F_{\mu\nu}\tilde F^{\mu\nu})^2 ,
+\label{eq:L}
+\end{equation}
+with $c_1=\alpha^2/(90m^4)$ and $c_2=7\alpha^2/(360m^4)$ at one loop, so that $r\equiv c_1/c_2=4/7\equiv\rQ$. Every low-energy photon--photon process---vacuum birefringence, diffraction, four-wave mixing---is fixed by these two numbers~\cite{Fedotov2023,Karbstein2020review,KingHeinzl2016}. Their ratio is a clean target: it is independent of the overall coupling, it distinguishes QED from Born--Infeld (BI) electrodynamics~\cite{BornInfeld1934}, for which $r=1$, and heavy spin-0 particles shift it in opposite directions depending on parity.
+
+The obstacle to measuring $c_1$ and $c_2$ is the normalization of the signal. Photon yields scale as the product of the pulse energies and depend on the spatio-temporal overlap of tightly focused, jittering pulses, which is not known to better than tens of percent shot by shot. Karbstein \textit{et al.}~\cite{Karbstein2022PRL} pointed out that the ratio of perpendicularly to parallel polarized signal photons in a head-on x-ray free-electron laser (XFEL) plus optical-laser collision is independent of intensity and overlap and gives direct access to the LECs. Mosman and Karbstein~\cite{MosmanKarbstein2021} gave the corresponding two-beam routes, and Macleod and King~\cite{MacleodKing2024} extended the ratio idea to an XFEL plus two optical beams, including a polarimetry-free ratio of two XFEL polarization settings. The first dark-field search for these signals at the European XFEL has been reported in two preprints~\cite{Matheron2026darkfield,Matheron2026bound}. Calibration-free access to $c_1/c_2$ through polarization \emph{ratios} is therefore established.
+
+In this paper we use a different observable: the \emph{angular position} of a zero whose location depends on $r$. The zero itself is not new. In the centre-of-mass (CM) frame the low-energy $ii\to oo$ cross section for linear polarizations vanishes at $|\cos\theta|=1/\sqrt7$~\cite{RebhanTurk2017}, and the zero is implicit in the general four-wave-mixing geometric factor of Lundin \textit{et al.}~\cite{Lundin2006} [their Eq.~(A2)] and in the planar XFEL plus two-laser amplitude of Ahmadiniaz \textit{et al.}~\cite{Ahmadiniaz2023} [their Eq.~(A4)]. Neither paper identifies or uses it. Every other polarization zero we found in the laser literature sits at an angle fixed by symmetry, independent of $c_1/c_2$~\cite{MacleodKing2024,KarbsteinSchuetze2025,Schuetze2024}. Polarization dependences have been used as fingerprints of the process~\cite{Lundin2006,Tommasini2009}, maximized for yield~\cite{OPAL2025}, or chosen to isolate an axion channel~\cite{EvansSchuetzhold2024}; we found no work that uses the position of an $r$-dependent zero as the observable.
+
+Our contribution is to turn that zero into a measurement design and to test it under realistic conditions. Specifically: (i) we derive the zero condition $t^2+u^2=r\,s^2$ for stimulated three-beam four-wave mixing (FWM) and its response to BI and spin-0 exchange (Sec.~\ref{sec:theory}); (ii) we show that the planar layout in which the zero naturally appears is unusable, and place the zero instead on the non-planar phase-matching cone of the NSF OPAL design~\cite{OPAL2025}, in one- and three-colour variants (Sec.~\ref{sec:geometry}); (iii) with exact vector angular-spectrum beams, benchmarked against Refs.~\cite{GKK2022,OPAL2025}, we show that the zero survives focusing, bandwidth and jitter, and identify a deterministic focusing shift that transverse-field models do not capture (Sec.~\ref{sec:pulses}); (iv) we quantify the information per photon and the number of shots at existing and planned facilities, against the ratio and absolute-yield methods (Sec.~\ref{sec:sensitivity}); and (v) we state what the measurement can and cannot say about new physics (Sec.~\ref{sec:bsm}). Two independent numerical codes---a vector angular-spectrum quadrature code and a Monte Carlo vacuum-emission code---were used throughout; where they differ we quote both.
+
+We use Heaviside--Lorentz units with $\hbar=c=1$, metric $(+,-,-,-)$, $\epsilon^{0123}=+1$ and $\tilde F^{\mu\nu}=\tfrac12\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}$. Derivative corrections of relative order $\omega^2/m^2$ and a possible CP-odd term $\propto (F\tilde F)(FF)$ are neglected throughout.
+
+%=====================================================================
+\section{Polarization-resolved amplitudes and the zero}\label{sec:theory}
+%=====================================================================
+
+\subsection{Four-photon amplitude}
+Write the four photons with all momenta incoming, $p_i$, field strengths $f_i^{\mu\nu}=p_i^\mu\varepsilon_i^\nu-p_i^\nu\varepsilon_i^\mu$, and replace $p\to-k$, $\varepsilon\to\varepsilon^*$ for an outgoing photon. The tree-level amplitude of Eq.~\eqref{eq:L} is
+\begin{equation}
+\A=\sum_{(ij)(kl)}8\Big[c_1(f_i\!\cdot\! f_j)(f_k\!\cdot\! f_l)+c_2(f_i\!\cdot\!\tilde f_j)(f_k\!\cdot\!\tilde f_l)\Big],
+\label{eq:amp}
+\end{equation}
+summed over the three pairings, with $\A=-i\mathcal{M}$ in the normalization of Ref.~\cite{RebhanTurk2017} and $d\sigma/d\Omega_{\rm CM}=|\A|^2/(64\pi^2 s)$. For coplanar momenta we use linear polarizations $i$ (in the scattering plane) and $o$ (normal to it). Amplitudes with an odd number of $o$ legs vanish by parity, and the remaining channels are
+\begin{align}
+\A_{ii\to ii}&=8\left[c_1(s^2+t^2+u^2)\right],\label{eq:iiii}\\
+\A_{ii\to oo}&=8\left[-c_1s^2+c_2(t^2+u^2)\right],\label{eq:iioo}\\
+\A_{io\to io}&=8\left[c_2s^2-c_1t^2+c_2u^2\right],\label{eq:ioio}\\
+\A_{io\to oi}&=8\left[c_2s^2+c_2t^2-c_1u^2\right].\label{eq:iooi}
+\end{align}
+A pairing whose two photon pairs are parallel-polarized carries $c_1$, and one whose pairs are perpendicular carries $c_2$. Equations~\eqref{eq:iiii}--\eqref{eq:iooi} agree with Eqs.~(14)--(18) of Ref.~\cite{RebhanTurk2017}, including signs. They hold for coplanar kinematics in any frame and for unequal frequencies; numerically, 120 random coplanar configurations agree with the covariant form \eqref{eq:amp} to $1.9\times10^{-14}$. The helicity amplitudes, the BI limit and the unpolarized cross section of Ref.~\cite{RebhanTurk2017} are reproduced as further checks (Appendix~\ref{app:vertex}).
+
+\subsection{The $ii\to oo$ zero}
+In stimulated FWM, beams 1 and 2 (momenta $k_1,k_2$) and beam 3 ($k_3$) drive a signal at $k_4=k_1+k_2-k_3$. Beam 3 stimulates emission into its own mode, and the signal amplitude is $\propto\A(k_1\varepsilon_1,k_2\varepsilon_2\to k_3\varepsilon_3,k_4\varepsilon_4)$ with $s=(k_1+k_2)^2$, $t=(k_1-k_3)^2$, $u=(k_1-k_4)^2$ and $s+t+u=0$. With beams 1 and 2 polarized in the scattering plane and beam 3 and the analyzer normal to it, Eq.~\eqref{eq:iioo} vanishes when
+\begin{equation}
+t^2+u^2=r\,s^2\quad\Longleftrightarrow\quad \cos^2\theta_0=2r-1 ,
+\label{eq:zero}
+\end{equation}
+where $\theta_0$ is the CM scattering angle. An interior zero exists only for $\tfrac12\le r\le1$. For QED, $\theta_0=67.79^\circ$ and $112.21^\circ$ [Fig.~\ref{fig:geometry}(b)]. For BI, $r=1$ and $\A_{ii\to oo}=-4c_2s^2\sin^2\theta\le0$: the zero is pushed to the forward and backward edges, where the signal is unobservable. The amplitude changes sign across $\theta_0$, so the zero is a line of exact cancellation, not a minimum.
+
+The sensitivity follows from Eq.~\eqref{eq:zero}:
+\begin{equation}
+\frac{d\theta_0}{d\ln r}=-\frac{2r}{\sin2\theta_0}=-\frac{4}{\sqrt6}\ \text{rad}=-93.6^\circ\quad(r=\rQ),
+\label{eq:sens}
+\end{equation}
+i.e., $0.94^\circ$ per percent change of $r$. The $io\to io$ channel, by contrast, vanishes where $c_1t^2=c_2(s^2+u^2)$, which has a solution only for $r\ge1$; it has no zero in QED.
+
+\subsection{Born--Infeld and spin-0 exchange}
+A Born--Infeld admixture adds $1/(32M^4)$ to both $c_1$ and $c_2$~\cite{OPAL2025} and drives $r$ towards 1. Tree-level exchange of a pseudoscalar $a$ (coupling $\tfrac14g_a\,aF\tilde F$) or a scalar $\phi$ ($\tfrac14 g_\phi\,\phi FF$) replaces the constants by channel-dependent coefficients,
+\begin{equation}
+c_2\to c_2+\frac{g_a^2}{32(m_a^2-Q^2)},\qquad c_1\to c_1+\frac{g_\phi^2}{32(m_\phi^2-Q^2)},
+\label{eq:spin0}
+\end{equation}
+with $Q$ the momentum flowing through the exchanged line. By the pairing rule, a pseudoscalar enters $\A_{ii\to oo}$ only through the $t$ and $u$ channels (no resonance), and a scalar only through the $s$ channel (resonant at $m_\phi=\sqrt s$). In the heavy limit, a $10\%$ increase of $c_2$ moves the zero to $78.62^\circ$, and a $10\%$ increase of $c_1$ moves it to $59.53^\circ$ [Fig.~\ref{fig:geometry}(b)]. Because a heavy particle shifts $c_1$ or $c_2$ only by $g^2/(32m^2)$, these are illustrations of the lever arm, not of realistic couplings (Sec.~\ref{sec:bsm}).
+
+%=====================================================================
+\section{Geometry}\label{sec:geometry}
+%=====================================================================
+
+\subsection{Why not the planar layout}
+The simplest realization of Eq.~\eqref{eq:zero} has beams 1 and 2 counter-propagating, beam 3 in their plane at $67.79^\circ$, and the signal along $-k_3$. That signal is the phase conjugate of beam 3: it has the same frequency and polarization as beam 3 and travels back into its focusing optic. The OPAL design study rejects this layout for exactly this reason~\cite{OPAL2025}, and we do not pursue it as an experimental proposal. We use it only as a controlled test bed for systematic effects in Sec.~\ref{sec:pulses}, where the zero physics is identical.
+
+\subsection{Non-planar phase-matching cone}
+OPAL places all beams on phase-matching cones about a common axis $\hat x$~\cite{OPAL2025}. Beams 1 and 2 travel at half-angle $\varphi$ on either side of $\hat x$, beam 3 lies on its phase-matching cone at azimuth $\chi_3$ measured from beam 1, and the signal exits on the forward cone [Fig.~\ref{fig:geometry}(a)]. A boost along $\hat x$ takes the lab to the CM frame of beams 1 and 2; it preserves azimuthal polarization vectors $\hat e_i\propto\hat x\times\hat n$, so the lab ``$i$'' (azimuthal) and ``$o$'' (meridional, $\hat e_o=\hat n\times\hat e_i$) labels coincide with the CM ones. For one colour (all beams at $\omega$) beam 3 lies on the same cone as beams 1 and 2, and $\theta_{\rm CM}=\chi_3$. Setting $\chi_3=67.79^\circ$ therefore puts the zero on the axis of beam 3 for any $\varphi$, as verified numerically for $\varphi=45^\circ$, $60^\circ$ and $71.5^\circ$. At $\varphi=71.5^\circ$ the signal leaves $37.0^\circ$ from $-k_3$, its nearest beam axis, and at least $63.9^\circ$ from every forward beam axis, well outside the $f/2$ cones (half-angle $14.0^\circ$) of all drivers.
+
+In the three-colour variant ($2\omega,2\omega,\omega\to3\omega$, $\varphi=57^\circ$), the zero lies at $\chi_3=5.65^\circ$. The $3\omega$ signal leaves $28.9^\circ$ from $-k_3$ (its nearest beam axis) and $44.3^\circ$ from beam 2, and it is separated spectrally from every driver. Its lever arm is larger but nonlinear: the zero moves from $\chi_0=7.59^\circ$ to $2.54^\circ$ between $r=0.99\,\rQ$ and $1.01\,\rQ$ and disappears for $r\gtrsim1.012\,\rQ$ [Fig.~\ref{fig:geometry}(c)], so it tests the QED value locally but not large deviations. Neither variant has a zero for BI. With the $o$-analyzer, polarization errors of the drivers cannot move the zero: an admixture changes the number of $o$ legs by one and vanishes by parity in the plane of the zero. Tilts of $2^\circ$ of beam 1, beam 3, the analyzer, or all together shift it by less than $10^{-4}\,{}^\circ$ in our simulations.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig1_geometry_zero.pdf}
+\caption{\label{fig:geometry}Observable and geometry. (a)~One-colour OPAL-type layout: side view of the phase-matching cone of half-angle $\varphi=71.5^\circ$ about $\hat x$, and view along the cone axis showing the azimuths of the four momenta (the azimuth $\chi_3$ of beam 3 equals the CM angle) and the linear polarizations ($i$ azimuthal, $o$ meridional; double arrows). An $o$-analyzer and the detector sit on the signal direction $k_4$. (b)~Signed plane-wave amplitude $\A_{ii\to oo}/(8c_2s^2)$, Eq.~\eqref{eq:iioo}, versus CM angle for QED ($r=4/7$), $r=1.1\,\rQ$ and $\rQ/1.1$, and Born--Infeld ($r=1$); open circles mark the QED zeros. (c)~Plane-wave zero azimuth $\chi_0$ on the OPAL cone versus $r/\rQ$, from the covariant vertex, for the one-colour ($\varphi=71.5^\circ$) and three-colour ($2\omega,2\omega,\omega\to3\omega$, $\varphi=57^\circ$) variants; the three-colour zero ends at the cross.}
+\end{figure*}
+
+%=====================================================================
+\section{Realistic pulses}\label{sec:pulses}
+%=====================================================================
+
+\subsection{Method}
+The signal is computed in the vacuum-emission picture~\cite{Karbstein2020review,GKK2022}. The cubic polarization $\bm P=\partial\mathcal L/\partial\bm E$ and magnetization $\bm M=\partial\mathcal L/\partial\bm B$ at the positive-frequency component $k_4=q_1+q_2-q_3$ act as sources of the signal amplitude
+\begin{equation}
+S(\bm k)=\sqrt{\omega/2}\,\big[\varepsilon^*\!\cdot\tilde{\bm P}+(\hat{\bm k}\times\varepsilon^*)\!\cdot\tilde{\bm M}\big],\qquad d^3N=\frac{d^3k}{(2\pi)^3}|S|^2 ,
+\label{eq:emission}
+\end{equation}
+which is algebraically identical to the emission formula of the OPAL design, their Eq.~(11)~\cite{OPAL2025}. The three-field vertex reproduces the covariant amplitude \eqref{eq:amp} to $1.9\times10^{-13}$ for random non-coplanar, unequal-frequency kinematics and has the normalization of Ref.~\cite{GKK2022}, their Eq.~(4).
+
+Each beam is an exact superposition of on-shell plane waves with the Gaussian angular-frequency spectrum $\exp[-q_\perp^2w^2/4-(|\bm q|-\omega)^2T^2/4]$, normalized to its pulse energy. In the \emph{vector} model each component carries its own transverse polarization (the projection of the central $\bm e_0$, with $\bm b=\hat{\bm q}\times\bm e$), so each component is a Maxwell solution and the field is not limited to the paraxial approximation. We compare it with \emph{transverse-only} fields (fixed $\bm e_0,\bm b_0$, exact $|\bm q|$ dispersion) and with the infinite-Rayleigh-length (IRL) model common in the literature. Energy conservation reduces the integral to a five-dimensional momentum manifold, which we evaluate with nested Gauss--Hermite quadrature around a local Laplace fit of the energy shell. Convergence and integrator cross-checks are given in Appendix~\ref{app:numerics}. A second, independently written Monte Carlo code samples the beam spectra and evaluates the same emission formula; it was used for the sensitivity analysis and as a cross-check.
+
+\subsection{Benchmarks}
+Before computing any new result we reproduced two published calculations (Appendix~\ref{app:bench}, Fig.~\ref{fig:bench}). For the two-beam configurations of Gies, Karbstein and Klar~\cite{GKK2022} (IRL mode, their Tables~I and II), the discernible signal agrees to $+0.12\%$, $+1.2\%$, $+0.36\%$ and $+0.35\%$. For OPAL Table~I~\cite{OPAL2025} the vector code gives 2153 photons per shot against the published 2097 ($+2.7\%$), with mean energy $1.380\pm0.064$~eV against $1.383\pm0.064$~eV; the independent Monte Carlo code gives 1992 ($-5.0\%$).
+
+\subsection{The zero survives focusing as an exact zero}
+For synchronized pulses with real, unchirped spectra and common foci, the signal amplitude $S(\bm k)$ is real for every $\bm k$. A real function of the three coordinates $(\theta,\beta,\omega_4)$ vanishes on a two-dimensional surface, so focusing cannot fill the dark line; it can only move it. Numerically, ${\rm Im}\,S/{\rm Re}\,S=0$ at every evaluated point. On the OPAL cone at $f/2$ the $o$-polarized signal shows the dark line crossing the signal spot in both variants [Fig.~\ref{fig:maps}(a,b)]. At fixed signal frequency the depth is limited only by sampling: $1.1\times10^{-4}$ (one colour) and $1.4\times10^{-5}$ (three colour) of the peak on a $0.1^\circ$ grid [Fig.~\ref{fig:maps}(c)]. Filling requires complex phases (delays, focal offsets, chirp), incoherent sums over frequency, pixels or shots, or leakage of the other polarization channel.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig2_focused_maps.pdf}
+\caption{\label{fig:maps}Dark line under realistic focusing (vector beams, OPAL pulse energies 119.7/119.7/266~J for one colour and 71.82/71.82/266~J for three colours, $0.9~\mu$m, 20~fs FWHM, all beams $f/2$). (a,b)~$\omega_4$-integrated $o$-polarized photon density versus angles $(u,v)$ from the central signal direction, normalized to the peak, for the one- and three-colour variants (computed on a $2.5^\circ$ grid within $30^\circ$, linearly interpolated). (c)~Cuts across the line at $u=0$ ($0.1^\circ$ sampling): $\omega_4$-integrated (solid) and at the central signal frequency (dashed).}
+\end{figure*}
+
+\subsection{Deterministic focusing shift}
+Focusing does shift the zero. On the OPAL cone with all beams at $f/2$, the line sits $+0.35^\circ$ from the plane-wave direction (one colour; $+0.33^\circ$ for ELI-NP-like parameters), equivalent to $0.34\%$ in $\lnr$ for the focused sensitivity $|d\theta/d\lnr|=102.14^\circ$. In the planar test bed the shift grows smoothly with focusing, from $-0.10^\circ$ at $w_{12}=5\lambda$ to $-0.49^\circ$ at $2\lambda$ and $-1.82^\circ$ at $\lambda$ [Fig.~\ref{fig:robust}(a)]. Transverse-only and IRL fields leave the zero at the plane-wave angle to better than $3\times10^{-5}\,{}^\circ$ at every focusing we tried. The shift is therefore a property of the vector structure of tightly focused fields: off-axis plane-wave components carry polarizations tilted relative to the central $\bm e_0$, which feeds a small, coherent admixture of the $c_1$ and $c_2$ structures with different kinematic weights. Models built on transverse-only paraxial or IRL fields---the standard choice in this field and adequate for yields at moderate focusing~\cite{GKK2022,KarbsteinSchuetze2025}---would misplace the line by about $0.5\%$ in $\lnr$ at $f/2$--$f/3$. For a position observable the forward model must be a vector-beam model. Two caveats apply. The sign and size of the shift depend on the geometry (it is negative in the planar test bed and positive on the OPAL cone). And our vector model is one Maxwell-consistent apodization of the angular spectrum; the focal field of a real $f/2$ optic (e.g., a Richards--Wolf field, or a measured one) has a different vector structure at large angles and must be used for the actual template, so the $0.35^\circ$ value should be read as the scale of the effect rather than as a correction to be applied. The shift is deterministic and computable, and it scales with the waist as $d\theta/dw_{12}=0.38^\circ$ per $\lambda$ in the planar test bed, so a $5\%$ waist uncertainty leaves $\delta\lnr=3.8\times10^{-4}$. Under focusing the lever arm grows slightly, to $|d\theta/d\lnr|=99.4^\circ$ ($w_{12}=2\lambda$, planar) and $102.14^\circ$ (OPAL cone), against $93.6^\circ$ for plane waves.
+
+The independent Monte Carlo code, which also uses vector components, finds the same sign of the shift on the OPAL cone and a magnitude of $0.59\%$ in $\lnr$, within a factor $1.7$ of the quadrature value; the difference is consistent with its coarser angular grid and sampling noise.
+
+\subsection{Spectral tilt}
+The CM frame of beams 1 and 2 depends on their frequencies. With finite bandwidth the zero angle therefore depends on the signal frequency $\omega_4$ [Fig.~\ref{fig:robust}(b)]. In the planar test bed ($w_{12}=2\lambda$, 25~fs) $\theta_0$ runs from $66.30^\circ$ to $68.05^\circ$ over $\pm3\sigma_\omega$, i.e., $0.29^\circ$ per spectral standard deviation; on the OPAL cone the line moves from $+1.35^\circ$ to $-0.27^\circ$ between $\omega_{4,0}-2\sigma_\omega$ and $\omega_{4,0}+2\sigma_\omega$. A detector that integrates over $\omega_4$ sums lines at different angles and sees the line filled to $1.4\times10^{-2}$ (one colour) and $9.5\times10^{-3}$ (three colour) of the peak [Fig.~\ref{fig:maps}(c)]. Spectrally resolved detection keeps each line exact; alternatively, the tilt is a deterministic part of the forward model. The filling depends on pulse duration through the bandwidth; in the planar test bed it is $8.5\times10^{-3}$ at 25~fs and $9.4\times10^{-4}$ at 100~fs.
+
+\subsection{Nuisances and jitter}
+Because the zero is a node of a real amplitude, first-order perturbations that keep the amplitude real move it only at second order. Figure~\ref{fig:robust}(c) collects the deterministic shifts in the planar test bed (base $w_{12}=2\lambda$, $\Theta_3=10^\circ$, 25~fs); these offsets were not repeated on the OPAL cone, where only the jitter ensemble below was run. Changing the pulse energies, including their ratios, leaves the zero fixed to $10^{-5}\,{}^\circ$. Delays of beam 3 up to 20~fs shift it by at most $0.009^\circ$. Pointing offsets act quadratically, e.g., $0.024^\circ$ for a beam-3 offset of $0.25\,w_{12}$ normal to the plane and $0.058^\circ$ for the same offset of beam 1. Polarization impurities of $10^{-6}$--$10^{-2}$ do not shift the $o$-channel zero at all; without an analyzer they leak $i$-polarized signal at $1.0\times10^3\,\eta^2$ (beam 3) and $2.5\times10^3\,\eta^2$ (beam 1) relative to the peak. A Gaussian detector blur of $1^\circ$ shifts the fitted minimum by $0.023^\circ$ and fills it to $5.5\times10^{-2}$, both forward-modellable. Shot-to-shot jitter of rms $\sigma$ enters as a one-signed mean shift $\propto\sigma^2$; for $\sigma=0.25\,w_{12}$ ($0.4~\mu$m) the estimates are $2.4\times10^{-4}$ (beam 3) and $5.8\times10^{-4}$ (beam 1) in $\lnr$. All deterministic nuisances we modelled stay at or below $\sim6\times10^{-4}$ in $\lnr$.
+
+A full-template fit is less robust than the zero itself. In the Monte Carlo code we generated jittered OPAL-cone shots (independent Gaussian displacements of every beam on each axis plus delays) and fitted them with the unjittered template. For $0.3~\mu$m and 5~fs rms, the four realizations gave relative yields $K=0.45$--$0.79$ and a bias of $-0.15\%$ to $-0.90\%$ in $\lnr$ (rms $0.57\%$); for $0.6~\mu$m and 10~fs the rms bias was $1.86\%$ [Fig.~\ref{fig:robust}(d)]. The line stayed dark (minimum/maximum $\le10^{-4}$) in every realization. The template-fit bias is an order of magnitude larger than the zero shifts above. We attribute it, provisionally, to the fact that much of the template's information comes from the count asymmetry across the cone, which jitter distorts through the envelope rather than through the zero. It is one-signed and could be reduced by per-shot jitter modelling, as in the European XFEL analysis~\cite{Matheron2026bound}, or by a fit restricted to the neighbourhood of the line, at a cost in statistical power (Sec.~\ref{sec:sensitivity}). With four realizations per jitter level these numbers are provisional, and we carry the $0.57\%$ rms as a floor in the shot estimates below.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig3_robustness.pdf}
+\caption{\label{fig:robust}Systematic behaviour of the zero. (a)~Shift of the $\omega_4$-integrated zero from the plane-wave angle versus the waist $w_{12}$ of beams 1 and 2 in the planar test bed (beam-3 cone $\Theta_3=10^\circ$, 25~fs; filled circles: exact vector beams; open symbols, displaced horizontally for visibility: transverse-only and IRL fields), and on the OPAL cone with all beams at $f/2$ (star; $w=4\lambda/\pi$). (b)~Zero position versus signal frequency relative to its value at $\omega_{4,0}$, planar test bed ($w_{12}=2\lambda$) and OPAL cone; the shaded band is the shift produced by a $\pm1\%$ change of $r$. (c)~Deterministic shifts of the zero in units of $\lnr$ (planar test bed, $|d\theta/d\lnr|=99.4^\circ$) for the listed nuisances; offsets in units of $w_{12}$; the reference row is a $1\%$ change of $r$. (d)~Bias of a full-template fit of jittered OPAL-cone shots versus their relative yield, from the Monte Carlo code (four realizations per jitter level; provisional).}
+\end{figure*}
+
+%=====================================================================
+\section{Sensitivity and comparison}\label{sec:sensitivity}
+%=====================================================================
+
+\subsection{Information per detected photon}
+We model the counts in angle (and, optionally, $\omega_4$) cells as Poisson variables with mean $K\lambda_p(\lnr)+b\,\beta_p$, where $K$ is an unknown overall normalization absorbing pulse energies, overlap and intensity calibration, $\beta_p$ is a flat background template with free level $b$, and $\lambda_p$ is the focused vector-beam forward model including the focusing shift and the spectral tilt. The Fisher information, with $K$ and $b$ profiled, gives the precision per detected signal photon, $\sigma(\lnr)\sqrt{N_{\rm sig}}$.
+
+With the $o$-analyzer and no background, the quadrature code gives $0.0449$ (one colour) and $0.0482$ (three colour) for $\omega_4$-integrated detection, and $0.0432$ and $0.0437$ for spectrally resolved detection (OPAL cone, angular cells of $2.5^\circ$ within $30^\circ$). The Monte Carlo code gives $0.045$ and $0.055$. Adding the common waist scale of the three beams as a nuisance changes these by $\le0.2\%$ with a $5\%$ prior and by at most $5\%$ when the waist is left free, because the data separate the envelope width from the zero position. The $\sim1\%$ spectral filling costs only $4\%$ (one colour) and $10\%$ (three colour) of the information. The three-colour number is local: the zero sits near the fold of Fig.~\ref{fig:geometry}(c). For comparison, in the planar test bed the idealized plane-wave value is $0.031$ and the focused value $0.0295$. The information is concentrated near the line: there, photons within $\pm2^\circ$ and $\pm5^\circ$ of it give $0.016$ and $0.019$ per photon but contain only $4\%$ and $21\%$ of the signal, so a fit restricted to a $\pm5^\circ$ window retains $\sigma(\lnr)\sqrt{N_{\rm sig}}\approx0.041$ in terms of the total signal. Such a restricted fit depends less on the envelope and is the natural guard against the template-fit jitter bias of Sec.~\ref{sec:pulses}; we have not yet evaluated it on the cone.
+
+For the polarization-ratio method~\cite{Karbstein2022PRL}, the flip-to-non-flip ratio at a relative probe--pump polarization angle of $\pi/4$ is $N_\perp/N_\parallel\simeq[(1-r)/(1+r)]^2$, so $|d\ln(N_\perp/N_\parallel)/d\lnr|=3.394$ and the precision per perpendicular photon is $0.295$ when $N_\parallel\gg N_\perp$ and the background vanishes. An absolute yield has $|d\ln N/d\lnr|=2.667$ for the flip channel but is limited by the normalization: a $30\%$ uncertainty on $K$ alone gives $\sigma(\lnr)=0.11$. Per detected photon the dark line therefore carries about $(0.295/0.045)^2\approx43$ times the Fisher information of the ratio method. Figure~\ref{fig:info}(a) shows how this changes with background.
+
+\subsection{Yields, detection and backgrounds}
+With OPAL pulse energies, the quadrature code gives $2.76$ $o$-polarized signal photons per shot for one colour ($8.09$ in all polarizations) and $2.24$ for three colours; with ELI-NP-like energies (109.35/109.35/243~J, $0.81~\mu$m, 23~fs) the one-colour value is $2.21$. For one colour these yields are 24--28\% above those of the Monte Carlo code. We traced the difference to the Monte Carlo spectral weight, which is written in the longitudinal wave number rather than $|\bm q|$ and suppresses the off-axis components that feed the signal next to the zero; switching the quadrature code to that convention lowers its yield by $25\%$. The $|\bm q|$ form is the one validated by the OPAL benchmark. For three colours the Monte Carlo yield is $5\%$ higher. We quote shot numbers for both yield sets.
+
+For detection we assume an efficiency $\eta=0.43$ (one colour; analyzer $0.9$, collection $0.8$, quantum efficiency $0.6$ at 800~nm) and $0.36$ (three colour; quantum efficiency $0.5$ at 300~nm), and $1^\circ$ angular resolution. For the background we scale the stray-light measurements reported for an all-optical setup~\cite{Pohle2026}: after co-timed gating to $\sim30$~fs, about 20 photons per shot remain before the analyzer, i.e., 10 per shot in the one-colour channel; the three-colour variant gains at least $10^3$ in spectral rejection, giving $0.01$ per shot. Without gating, static scatter of order $10^5$ photons per shot would dominate, and $1\%$ on $r$ would need $\sim6\times10^3$--$9\times10^3$ shots (three colour) or several million (one colour) at ELI-NP. Spectral separation or co-timed gating is therefore required. Two further backgrounds are specific to this observable. Harmonic and sum-frequency generation in optics and windows can produce photons at exactly $3\omega$; the OPAL study warns that this may matter at the $10^{-17}$ level~\cite{OPAL2025}, and we have not modelled it. And the analyzer must suppress the $i$-polarized signal, which at the position of the line is $5.5\times10^{-2}$ (one colour) and $3.1$ (three colour) times the $o$-polarized peak of the cut; an extinction ratio of $10^{-3}$ therefore fills the three-colour line to $\sim3\times10^{-3}$, below the spectral filling. The background levels are scaled from one setup and are the least secure input of this section. A toy Monte Carlo with $30\%$ lognormal shot-to-shot normalization and fitted flat background shows that the Fisher estimate is reached to within a factor $1.15$ for $\ge20$ signal photons ($\ge200$ when $B\ge S$); we apply this factor and these minimum counts.
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{fig4_information.pdf}
+\caption{\label{fig:info}Comparison with other observables. (a)~Precision per detected signal photon versus background-to-signal ratio in the analysed channel: dark line on the OPAL cone (quadrature code, $o$-analyzer, normalization and flat-background level profiled; solid: $\omega_4$-integrated, dashed: spectrally resolved), polarization ratio [per $N_\perp$ photon, background subtracted with a 19:1 off/on shot ratio], and absolute flip yield (statistics only; in practice limited by the normalization). Open circles: operating points with gated background at ELI-NP. (b)~Shots needed for $1\%$ on $r$ in the published geometries, including the floors described in the text (jitter floor $0.57\%$ for the dark line, assumed $2\%$ $\perp/\parallel$ efficiency calibration for the ratio method, $5\%$ normalization drift for the XFEL null scan). Bars span the yield models and detection modes.}
+\end{figure*}
+
+\subsection{Shots and comparison}
+Table~\ref{tab:shots} and Fig.~\ref{fig:facilities} give the shots needed for $10\%$ and $1\%$ on $r$, including the $0.57\%$ jitter floor and the focusing shift as part of the model. At ELI-NP~\cite{Lureau2020,Radier2022}, the three-colour dark line reaches $1\%$ in 123--174 shots (2.1--2.9~h at one shot per minute); at the OPAL design parameters it needs 102--145 shots. The one-colour variant needs 3--7 times more shots because of its larger background. If the focusing shift is left out of the model, the three-colour numbers rise by about $20\%$. Smaller facilities follow the $W_1W_2W_3$ scaling of the yield (Fig.~\ref{fig:facilities}); the dark line is a 10-PW-class measurement.
+
+\begin{table}[b]
+\caption{\label{tab:shots}Shots for $10\%$ and $1\%$ precision on $r$ (gated background, focusing shift and spectral tilt in the model, jitter floor $0.57\%$). Ranges span the two yield models and $\omega_4$-integrated versus spectrally resolved detection; hours at the nominal repetition rate.}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+Facility & Variant & 10\% & 1\% & Hours (1\%)\\
+\hline
+ELI-NP $2\times10$~PW & 3c & 45--47 & 123--174 & 2.1--2.9\\
+ELI-NP $2\times10$~PW & 1c & 333--425 & 440--1210 & 7.3--20\\
+OPAL (design) & 3c & 37--39 & 102--145 & 8.5--12\\
+OPAL (design) & 1c & 267--330 & 299--749 & 25--62\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+How does this compare with the ratio method? Per shot, the three-colour dark line at ELI-NP gives $\sigma(\lnr)=0.094$--$0.109$ including detection efficiency and background, while the ratio method in the idealized zero-background scenario of Ref.~\cite{Karbstein2022PRL} (10~J, $f/1$, about 8 perpendicular photons per shot) gives $0.108$. The dark line is therefore \emph{equal per shot} to the best published ratio scenario, not better; that scenario reaches $1\%$ in 179 shots at 1~Hz, i.e., in minutes rather than hours. The large factors in Fig.~\ref{fig:info}(b) appear only once realistic backgrounds are included: with the polarization purity and dark-field leakage demonstrated so far, the ratio method needs $\sim7\times10^3$ shots in the idealized geometry, $\sim4\times10^9$ with the current HIBEF design parameters~\cite{Ahmadiniaz2025}, and $\sim7\times10^{17}$ with the backgrounds of the 2026 European XFEL run~\cite{Matheron2026bound}. These comparisons involve different facilities and are not like-for-like. The structural difference is that the dark line uses a single polarization channel with an unknown normalization. It needs no $\perp/\parallel$ efficiency calibration, and its analyzer must suppress the orthogonal \emph{signal} at the $10^{-3}$ level rather than a driver beam at the $10^{-11}$ level; its systematic budget is set by beam modelling rather than by polarimetry.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig5_facilities.pdf}
+\caption{\label{fig:facilities}Shots for $1\%$ on $r$ at existing and planned laser facilities, three-colour (upper) and one-colour (lower) variants, with gated background and the jitter floor. OPAL and ELI-NP: bars span the two yield models and detection modes, with hours at the nominal repetition rate. Other facilities: Monte Carlo yields, $\omega_4$-integrated detection. ``HIBEF ReLaX'' uses the HIBEF optical laser alone, as an all-optical reference.}
+\end{figure}
+
+%=====================================================================
+\section{New physics and outlook}\label{sec:bsm}
+%=====================================================================
+
+\subsection{Two-loop QED}
+At two loops the QED ratio changes by $\Delta\lnr=\ln[(1+40\alpha/9\pi)/(1+1315\alpha/252\pi)]=-1.78\times10^{-3}$, from the coefficients quoted in Ref.~\cite{Karbstein2022PRL}. A $3\sigma$ test needs $\sigma(\lnr)=0.059\%$. Statistically this would take about $3.2\times10^4$ three-colour shots at ELI-NP (about 530~h), and it is impossible with the uncorrected $0.57\%$ template-fit jitter floor. It would also require the focusing shift to be modelled to better than about $0.06^\circ$, roughly a sixth of its size at $f/2$. We list it as an outlook only.
+
+\subsection{Born--Infeld and axion-like particles}
+We define $r_{\rm eff}$ by the zero position and require $|\Delta\ln r_{\rm eff}|<1.96\,\sigma(\lnr)$. For ELI-NP with 1000 three-colour shots and the floors above, $\sigma(\lnr)=0.66\%$; for 3000 OPAL shots, statistics only, $\sigma(\lnr)=0.18\%$. These give $M_{\rm BI}>18.5$~MeV and $25.8$~MeV, respectively. The OPAL study projects $M_{\rm BI}\gtrsim70$~MeV from absolute yields~\cite{OPAL2025}, and Ellis \textit{et al.}\ derived a much stronger bound from light-by-light scattering in heavy-ion collisions~\cite{Ellis2017,ATLAS2017}. For a pseudoscalar of mass $m_a\lesssim1$~eV, the same precisions give $g_{a\gamma\gamma}<1.0\times10^{-5}$ and $5.2\times10^{-6}$~GeV$^{-1}$, one to several orders of magnitude weaker than laboratory~\cite{PVLAS2020,Kirita2022,Kirita2024} and helioscope~\cite{CAST2017} limits at every mass (Appendix~\ref{app:bench}, Fig.~\ref{fig:bench}(c); limit curves from Ref.~\cite{AxionLimits}). We state these numbers as a consistency check: a normalization-free measurement of $r$ at the percent level confirms the QED structure of the quartic vacuum response but does not compete as a search for new particles.
+
+\subsection{Scope}
+Our yields assume ideal Gaussian foci; Strehl ratios below one, flat-top profiles, pre-pulses and plasma formation were not modelled, and they would affect yields more than the zero position, which is insensitive to the overall normalization. The angular cells of the information analysis are $1.6^\circ$--$2.5^\circ$, the jitter ensemble has four realizations per level, and the background is scaled from one experiment. Derivative corrections of order $\omega^2/m^2$ and a CP-odd quartic term (which would turn the zero into a minimum) are neglected. Two further dark-line observables are left for future work: azimuthal zeros on the phase-matching ring of non-degenerate head-on FWM, with larger lever arms, and the angle of the two-beam signal polarization, $\tan\psi=\tan\Delta/r$, which carries less information per photon.
+
+%=====================================================================
+\section{Conclusions}\label{sec:concl}
+%=====================================================================
+
+The $ii\to oo$ amplitude of low-energy photon--photon scattering vanishes where $t^2+u^2=r\,s^2$. In stimulated three-beam four-wave mixing this zero becomes a dark line whose angular position measures $r=c_1/c_2$ with a lever arm of about $1^\circ$ per percent and without reference to pulse energy, overlap or intensity calibration. On the non-planar OPAL phase-matching cone the signal is extractable, and in the three-colour variant it is spectrally separated. For synchronized focused pulses the line remains an exact zero at each signal frequency. Focusing shifts it deterministically, by $0.35^\circ$ at $f/2$, an effect that only a vector-beam model reproduces; the bandwidth tilts it, which fills a spectrally integrated line to about $1\%$. With these effects in the forward model, the dark line carries $\sigma(\lnr)\sqrt N=0.043$--$0.048$ per detected photon, compared with $0.295$ for the polarization-ratio method, and reaches $1\%$ on $r$ in about 100--175 shots at 10-PW-class two-arm facilities, equal per shot to the idealized ratio method and with a different, single-channel systematic profile. The main open items are the jitter bias of a full-template fit, the vector structure of real focal fields, and the background level under realistic conditions.
+
+%=====================================================================
+\appendix
+\section{Vertex, conventions and checks}\label{app:vertex}
+%=====================================================================
+
+In Eq.~\eqref{eq:L}, $F_{\mu\nu}F^{\mu\nu}=-2(\bm E^2-\bm B^2)$ and $F_{\mu\nu}\tilde F^{\mu\nu}=-4\bm E\cdot\bm B$. The coefficients of Rebhan and Turk~\cite{RebhanTurk2017} are $16c_i$ in our normalization, and BI corresponds to $c_1=c_2$. From Eq.~\eqref{eq:amp} we reproduce their helicity amplitudes, $|\A_{++\to++}|=8(c_1+c_2)s^2$, $|\A_{++\to--}|=8|c_1-c_2|(s^2+t^2+u^2)$, $|\A_{+-\to+-}|=8(c_1+c_2)u^2$, $|\A_{+-\to-+}|=8(c_1+c_2)t^2$, $\A_{++\to+-}=0$, their BI amplitudes, and the unpolarized QED cross section $d\sigma/d\Omega=139\alpha^4\omega^6(3+\cos^2\theta)^2/(32400\pi^2m^8)$. With $\bm P=\partial\mathcal L/\partial\bm E$ and $\bm M=\partial\mathcal L/\partial\bm B$ our constants reproduce Eqs.~(33), (39) and (47) of Ref.~\cite{Karbstein2020review}, including the absolute prefactor. All 39 automated symbolic and numerical checks of the theory code pass (data availability statement).
+
+For two beams in the plane-wave limit, $\A=16s^2[c_1(\varepsilon_1\cdot\hat u)(\varepsilon\cdot\hat u)+c_2(\varepsilon_1\cdot\hat v)(\varepsilon\cdot\hat v)]$, so the signal polarization obeys $\tan\psi=\tan\Delta/r$ and the flip amplitude $\propto(c_2-c_1)\sin2\Delta$ has only the geometric zeros $\Delta=0,\pi/2$. The head-on XFEL geometry has no $r$-dependent zero: $c_\parallel=0$ would require $\cos2\phi=-(c_1+c_2)/(c_1-c_2)=11/3$, with $\phi$ the probe--pump polarization angle.
+
+\section{Numerical method and convergence}\label{app:numerics}
+
+The nested quadrature uses Gauss--Hermite rules in the four transverse momenta of the two non-conjugated beams and an inner one-dimensional spectral integral placed by a local Laplace fit of the curved energy shell; a five-dimensional Gauss--Hermite rule in the frame of the linearized Gaussian serves as a cross-check and agrees to $4\times10^{-6}$ at $w_{12}=2\lambda$ (it is exact for IRL fields). At $w_{12}=\lambda$ the zero converges to $66.103^\circ$, $66.107^\circ$ and $66.108^\circ$ for $n_{\rm out}=7$, 9 and 11--13; at $2\lambda$ it is converged to $0.001^\circ$ for $n_{\rm out}=5$--9. Extending the $\omega_4$ grid from 17 to 25 points shifts the zero by $2\times10^{-5}\,{}^\circ$ and the depth by $1.3\%$. Halving the angular grid in the benchmark changes the yield by $0.1\%$. Fisher maps on the OPAL cone use $25\times25$ angular cells of $2.5^\circ$ and 11 $\omega_4$ bins; the Monte Carlo maps use cells of about $1.6^\circ$ and 7 bins. Pulse energies fix the field amplitudes; OPAL's tabulated peak intensities correspond to the instantaneous peak $\varepsilon_0cE_0^2$, which our energy normalization reproduces for beam 3.
+
+\section{Benchmarks}\label{app:bench}
+
+\begin{figure*}[t]
+\includegraphics[width=\textwidth]{figA1_benchmarks_bsm.pdf}
+\caption{\label{fig:bench}(a)~Discernible signal photons for the two-beam configurations of Ref.~\cite{GKK2022} (collision angle, waist ratio $\mu$), published values (open) and this work in IRL mode (filled), with residuals. (b)~Total signal photons per shot for OPAL Table~I~\cite{OPAL2025}: published, vector-beam quadrature code, transverse-only fields and the independent Monte Carlo code. (c)~Projected 95\% CL reach of the dark line for a pseudoscalar (solid: ELI-NP, 1000 three-colour shots with floors; dashed: OPAL, 3000 shots, statistics only) against the CAST, PVLAS and SAPPHIRES limits~\cite{AxionLimits}.}
+\end{figure*}
+
+Figure~\ref{fig:bench}(a,b) summarizes the benchmarks of Sec.~\ref{sec:pulses}. For the Gies--Karbstein--Klar configurations (two 25~J, 25~fs, 800~nm beams; pump waist $\lambda$, probe waist $\mu\lambda$), our energy normalization reproduces their Eq.~(11) to $10^{-12}$ and their background model gives $0.121$ discernible background photons against $0.118$ in the $160^\circ$, $\mu=5.5$ case. At the tightest focusing of that study, a probe-forward-only calculation on a coarse grid indicates that IRL fields overestimate the yield by about $25\%$ relative to exact vector beams; this number is provisional (coarse grid, confirmation run not completed). For OPAL Table~I, transverse-only fields give 2212 photons per shot ($+5.5\%$), and the angles containing $50\%$ and $90\%$ of the signal are $11.2^\circ$ and $21.2^\circ$ on a $2.5^\circ$ grid, against $9.8^\circ$ and $19.4^\circ$ published.
+
+\section{XFEL plus two optical beams}\label{app:candA}
+
+In the planar XFEL plus two-laser geometry of Ref.~\cite{Ahmadiniaz2023}, summing both outgoing polarizations gives $T=X^2+Y^2+2XY\cos(D+2\alpha_{\rm in})$ with $X=16(c_1+c_2)\cos\Sigma$ and $Y=16(c_1-c_2)$, where $\Sigma$ and $D$ are the sum and difference of the two pump polarization angles and $\alpha_{\rm in}$ is the XFEL polarization. Its minimum over $\alpha_{\rm in}$, $(|X|-|Y|)^2$, vanishes at $\cos\Sigma_0=|c_1-c_2|/(c_1+c_2)$: $\Sigma_0=74.17^\circ$ in QED and $90^\circ$ for BI, with $d\Sigma_0/d\lnr=27.56^\circ$. This null is polarimetry-free and was confirmed with the full vertex at 10~keV ($\Sigma_0=74.176^\circ$) and with focused pulses (depth $2.6\times10^{-4}$, shift $-0.16^\circ$ at $w_L=2\lambda$). It requires the two pump polarizations to differ, a case excluded in Ref.~\cite{MacleodKing2024}, and carries the same information as their polarization-insensitive ratio. With yields of at most $\sim10^{-3}$ photons per shot at HIBEF-class energies~\cite{LasoGarcia2021}, it needs $\sim2.5\times10^7$ shots for $1\%$ on $r$ even without background and with a $5\%$ normalization drift between settings, and we do not recommend it.
+
+%=====================================================================
+\section*{Data availability}
+The code and data that reproduce every figure and number in this paper (theory checks, both simulation codes, amplitude maps, tables, figure scripts and a number-checking script) are available at Zenodo, DOI: [to be assigned on deposit].
+
+\section*{Author contributions}
+[To be confirmed by the authors.] D.V.V.: conceptualization, analysis, writing. I.V.I.: analysis, validation, writing.
+
+\section*{Declaration of AI use}
+[Draft; to be confirmed by the authors.] Generative AI tools were used to perform the literature search and novelty assessment, to derive and symbolically check the amplitudes, to write and run both simulation codes and the sensitivity analysis, to produce the figures, and to draft the text. Verification consisted of 39 automated symbolic and numerical checks against published amplitudes~\cite{RebhanTurk2017,Karbstein2020review}, two independently written numerical codes reconciled against each other, benchmarks against published results~\cite{GKK2022,OPAL2025}, a script that checks every number in the manuscript against the data files, and an internal adversarial review. [The authors confirm that they have reviewed the derivations, code outputs and text, and take full responsibility for the content.]
+
+\begin{acknowledgments}
+[To be completed by the authors: funding, facility access, discussions.]
+\end{acknowledgments}
+
+\bibliography{darkline_refs}
+
+\end{document}

@@ -1,0 +1,17 @@
+quantity,this_code,sensitivity_track,note
+1c plane-wave zero chi3 (deg),67.79235,67.792,any phi
+"1c signal angle from -k3 (deg, phi=71.5)",37.0,37.0,
+1c min angle to forward axes (deg),63.86,63.9,
+3c plane-wave zero chi3 (deg),5.6473,5.65,"2w,2w,w->3w, phi=57"
+3c signal angle from -k3 / from beam 2 (deg),28.88 / 44.27,28.9 / 44.3,
+"OPAL 1c N_o per shot (119.7/119.7/266 J, 0.9um, 20fs, f/2)",2.759,2.229,ratio 1.24
+OPAL 1c N_all per shot,8.089,6.577,ratio 1.23
+"ELI-NP 1c N_o per shot (109.35/109.35/243 J, 0.81um, 23fs)",2.212,1.729,ratio 1.28
+ELI-NP 1c N_all per shot,6.625,5.223,ratio 1.27
+OPAL 3c N_o per shot (71.82/71.82/266 J),2.238,2.362,ratio 0.95
+OPAL 3c N_all per shot,7.54,9.845,ratio 0.77
+1c omega-integrated o-depth across line,0.0136,<=1e-4,DISAGREE; this code at fixed omega0: 1.1e-4 (0.1 deg sampling)
+3c omega-integrated o-depth across line,0.0095,<=1e-4,DISAGREE; fixed omega0: 1.4e-5
+1c focused zero offset from plane-wave direction (deg),0.352,not reported,=0.34% in ln r
+1c zero offset at omega0-2s / +2s (deg),1.351 / -0.266,not reported,spectral tilt -> filling
+1c focused d(zero)/d ln r (deg),102.14,"-93.6 (plane wave, sign convention differs)","(1.36252 - (-0.68039)) / ln(1.01/0.99), from opal_zero.json v_roots"
